@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+
+if [ -z "${1:-}" ]; then
+  while read line; do
+    printf %s "$line" | jq -sRr @uri
+  done
+else
+  printf %s "$*" | jq -sRr @uri
+fi
